@@ -16,7 +16,6 @@ import type { Student } from "@/lib/studentsStore";
 import AlgorithmControls from "./AlgorithmControls";
 import { MapController } from "@deck.gl/core";
 import { NavigationControl } from "react-map-gl";
-import TimerButton from "./TimerButton";
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN!;
 
@@ -210,38 +209,40 @@ export default function StudentTimelineMap() {
         </Map>
       </DeckGL>
       {/* ✅ CONTROL PANEL OUTSIDE DeckGL */}
-      <div className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-[1000] w-11/12 max-w-xl">
-        <TimelineControls
-          isPlaying={isPlaying}
-          onPlayPause={() => setIsPlaying((p) => !p)}
-          onReverse={() => {
-            setIsReverse((prev) => !prev);
-            setStudents(
-              students.map((s) => ({
-                ...s,
-                route: [...s.route].reverse(), // Ensure immutability
-              }))
-            );
-            setTime(0);
-            timeRef.current = 0;
-          }}
-          currentTime={currentTime}
-          onTimeChange={setTime}
-          isReverse={isReverse}
-          onDragStart={() => setIsSliderDragging(true)}
-          onDragEnd={() => setIsSliderDragging(false)}
-        >
-          <AlgorithmControls
-            algorithm={algorithm}
-            setAlgorithm={setAlgorithm}
-            showVisited={showVisited}
-            setShowVisited={setShowVisited}
-            isLoading={isLoading}
-            studentCount={studentCount}
-            totalVisited={totalVisited}
-          />
-        </TimelineControls>
-        <TimerButton />
+      <div className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-[1000] w-11/12 max-w-xl">
+        <div className="bg-white/90 p-4 rounded shadow space-y-2">
+          <TimelineControls
+            isPlaying={isPlaying}
+            onPlayPause={() => setIsPlaying((p) => !p)}
+            onReverse={() => {
+              // cacheRef.current = { dijkstra: undefined, astar: undefined };
+              setIsReverse((prev) => !prev);
+              setStudents(
+                students.map((s) => ({
+                  ...s,
+                  route: [...s.route].reverse(), // Ensure immutability
+                }))
+              );
+              setTime(0);
+              timeRef.current = 0;
+            }}
+            currentTime={currentTime}
+            onTimeChange={setTime}
+            isReverse={isReverse}
+            onDragStart={() => setIsSliderDragging(true)}
+            onDragEnd={() => setIsSliderDragging(false)}
+          >
+            <AlgorithmControls
+              algorithm={algorithm}
+              setAlgorithm={setAlgorithm}
+              showVisited={showVisited}
+              setShowVisited={setShowVisited}
+              isLoading={isLoading}
+              studentCount={studentCount}
+              totalVisited={totalVisited}
+            />
+          </TimelineControls>
+        </div>
       </div>
     </div>
   );
