@@ -2,7 +2,7 @@
 
 #### 🌟 Purpose
 
-This project simulates 100,000 students commuting to school through NYC's subway system using real geospatial data. It demonstrates:
+This project simulates 5,000 students commuting to school through NYC's subway system using real geospatial data. It demonstrates:
 
 * Applied pathfinding algorithms (A\* and Dijkstra)
 * Real-time spatial rendering via Deck.gl and Mapbox
@@ -15,7 +15,7 @@ This project simulates 100,000 students commuting to school through NYC's subway
 #### 🧠 Learning Goals
 
 * Master geospatial A\*/Dijkstra on real subway graphs
-* Visualize massive-scale data (100K routes, 500 shown)
+* Visualize massive-scale data (5,000 routes, 500 shown)
 * Optimize React + Zustand state architecture
 * Animate student travel across a real-time timeline
 * Prepare for system design discussions around:
