@@ -1,93 +1,54 @@
-### 📘 NYC Student Routing Map Simulator
+# NYC Student Routing Map
 
-#### 🌟 Purpose
+A personal project that simulates students commuting by subway to one New York City high school, the Bronx High School of Science. Each student starts from a random home, walks to the nearest station and rides the subway to school. Routes are found on a graph built from real NYC subway data, using either A* or Dijkstra.
 
-This project simulates 5,000 students commuting to school through NYC's subway system using real geospatial data. It demonstrates:
+The map loads 15 students first so it appears quickly, then generates a full set of 5,000 and draws 500 of them at a time.
 
-* Applied pathfinding algorithms (A\* and Dijkstra)
-* Real-time spatial rendering via Deck.gl and Mapbox
-* Performance state management with Zustand
-* UI engineering and animation for user feedback
-* System-level thinking for large-scale geospatial search
+## What it shows
 
----
+- **A* vs. Dijkstra:** switch between the two algorithms and compare how many nodes each one visits on average
+- **Animated commutes:** students move along their routes on a 6 AM to 3 PM timeline, with fading trails, and the timeline can play forward or in reverse
+- **The subway itself:** lines, stations, student homes and the school
+- **Debug view:** optional edges that show what the pathfinding explored
 
-#### 🧠 Learning Goals
+## How it's built
 
-* Master geospatial A\*/Dijkstra on real subway graphs
-* Visualize massive-scale data (5,000 routes, 500 shown)
-* Optimize React + Zustand state architecture
-* Animate student travel across a real-time timeline
-* Prepare for system design discussions around:
+| Layer | Details |
+| --- | --- |
+| Frontend | Next.js (App Router), TypeScript, Tailwind CSS |
+| Map rendering | Deck.gl on top of Mapbox |
+| State | Zustand, with `useRef` caching of routes per algorithm |
+| Graph logic | Custom A* and Dijkstra over subway GeoJSON |
 
-  * Spatial indexes
-  * Memoization and caching
-  * Debug transparency for algorithms
+## Key files
 
----
+| File | What it does |
+| --- | --- |
+| `StudentTimelineMap.tsx` | Timeline, routing calls and UI state |
+| `generateStudents.ts` | Creates students, their routes and the nodes each search visited |
+| `subwayGraph.ts` | Builds the subway graph and runs the pathfinding |
+| `MapLayers.tsx` | Deck.gl layers: subway, students, trails, debug paths |
+| `TimelineControls.tsx` | Algorithm toggle, time slider, play and pause |
+| `studentsStore.ts` | Zustand store for time and selected students |
 
-#### 🛠️ Architecture Overview
+## Performance
 
-| Layer            | Stack/Details                              |
-| ---------------- | ------------------------------------------ |
-| Frontend         | Next.js (App Router), TypeScript, Tailwind |
-| Map Rendering    | Deck.GL + Mapbox                           |
-| State Management | Zustand with useRef caching                |
-| Graph Logic      | Custom A\*/Dijkstra using subway GeoJSON   |
+- Routes are cached per algorithm, so switching back does not recompute them
+- Only 500 students are drawn at once to keep the map smooth
+- Animation runs on `requestAnimationFrame`
 
----
+## Next steps
 
-#### 📂 Key Components
+- Keep the full route cache across algorithm switches
+- Add a step-by-step view of how each algorithm explores the graph
+- Draw visited paths only for what is in the viewport
+- Richer tooltips for each student
 
-| File                     | Description                                           |
-| ------------------------ | ----------------------------------------------------- |
-| `StudentTimelineMap.tsx` | Controls timeline, routing logic, UI state            |
-| `generateStudents.ts`    | Generates students' paths and visited nodes           |
-| `subwayGraph.ts`         | Subway graph builder + pathfinding engine             |
-| `MapLayers.tsx`          | Deck.GL render: subway, students, trails, debug paths |
-| `TimelineControls.tsx`   | UI panel: algorithm toggle, time slider, play/pause   |
-| `studentsStore.ts`       | Zustand store: time, selected students                |
+## Run it locally
 
----
+You need a Mapbox access token.
 
-#### 📊 Features
-
-* **Routing algorithm toggle**: A\* vs Dijkstra
-* **Animated travel simulation**: with fading trails
-* **Subway visualization**: lines, homes, school
-* **Live stats**: average visited nodes, routing mode
-* **Time control**: 6 AM → 3 PM, or reverse
-
----
-
-#### 🚀 Performance & UX
-
-* Memo cache per algorithm via `useRef`
-* Lazy-load first 500 students for speed
-* Animate via frame-based requestAnimationFrame
-* Toggleable debug edges to inspect algorithm output
-* Smooth Deck.GL rendering with dynamic radius, color
-
----
-
-#### 🔬 Future Enhancements
-
-1. Persist full student routing cache (across toggles)
-2. Add step-debug visualizer for algorithm progression
-3. Viewport-based lazy rendering of visited paths
-4. Enhanced tooltips with student metrics
-5. Build out system design doc (caching, clustering, quadtree)
-
----
-
-#### 🛠️ Tech Stack
-
-* `Next.js` (App Router)
-* `TypeScript`
-* `Zustand`
-* `Deck.GL`, `Mapbox GL JS`
-* `Tailwind CSS`
-
----
-
-For questions, demos, or walk-throughs, see `StudentTimelineMap.tsx` or run `npm run dev` with your Mapbox token. 
+```bash
+npm install
+npm run dev
+```
