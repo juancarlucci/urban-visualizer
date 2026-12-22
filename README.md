@@ -1,12 +1,12 @@
 # NYC Student Routing Map
 
-A personal project that simulates students commuting by subway to one New York City high school, the Bronx High School of Science. Each student starts from a random home, walks to the nearest station and rides the subway to school. Routes are found on a graph built from real NYC subway data, using either A* or Dijkstra.
+A personal project that simulates students commuting by subway to one New York City high school, the Bronx High School of Science. Each student starts from a random home, is matched to the nearest station and rides the subway to school. Routes are found on a graph built from real NYC subway data, using either A* or Dijkstra.
 
 The map loads 15 students first so it appears quickly, then generates a full set of 5,000 and draws 500 of them at a time.
 
 ## What it shows
 
-- **A* vs. Dijkstra:** switch between the two algorithms and compare how many nodes each one visits on average
+- **A\* vs. Dijkstra:** switch between the two algorithms and compare how many nodes each one visits on average
 - **Animated commutes:** students move along their routes on a 6 AM to 3 PM timeline, with fading trails, and the timeline can play forward or in reverse
 - **The subway itself:** lines, stations, student homes and the school
 - **Debug view:** optional edges that show what the pathfinding explored
